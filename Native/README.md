@@ -1,0 +1,3 @@
+The app bundles Tesseract 5.5.0 and Leptonica 1.85.0 for a second, on-device English reading of menu photos. The XCFramework includes arm64 iPhone, simulator, and macOS slices. The corresponding upstream licenses are included here. The English language data comes from tesseract-ocr/tessdata_fast (Apache 2.0), with SHA-256 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2.
+
+To rebuild the framework on Apple Silicon with Xcode and CMake, run `bash Native/rebuild/build.sh` from the repository. It creates a separate temporary build and prints the output path. The app uses the included framework for ordinary builds.
