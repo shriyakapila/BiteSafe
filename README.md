@@ -2,9 +2,9 @@
 
 BiteSafe is an offline iPhone prototype that scans printed menus and food labels for potential allergens based on your allergy profile.
 
-**[Try the interactive demo in your browser ↗](https://raw.githack.com/shriyakapila/BiteSafe/f359f78b2b80302a0368df4b35524f0336425c05/Preview/index.html)**
+**[Try the interactive demo in your browser ↗](https://raw.githack.com/shriyakapila/BiteSafe/main/Preview/index.html)**
 
-Choose your filters, scan a sample dish, and try a guided retake. The browser demo uses a simulated camera and scripted results. The iPhone app runs text recognition and allergen detection on-device.
+Open **Filters → Custom terms**, enter `MSG, monosodium glutamate`, then tap **Done** and paste `Seasoning contains MSG` to try it. The browser demo uses a simulated camera and scripted results. The iPhone app runs text recognition and allergen detection on-device.
 
 ## How it works
 
