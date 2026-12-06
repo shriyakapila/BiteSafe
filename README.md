@@ -4,7 +4,7 @@ BiteSafe is an offline iPhone prototype for reviewing a printed menu or ingredie
 
 ![BiteSafe restaurant menu scan screen](Preview/screen.png)
 
-**Try the interactive preview.** Open [Preview/index.html](Preview/index.html) locally in a browser. Switch scan modes, change filters, and try the simulated camera and guided retake. The preview uses fictional examples and scripted results. The iPhone app runs the actual recognition models.
+**Try the interactive preview.**  [Try BiteSafe in your browser]([Preview/index.html](https://raw.githack.com/shriyakapila/BiteSafe/f359f78b2b80302a0368df4b35524f0336425c05/Preview/index.html)) locally in a browser. Switch scan modes, change filters, and try the simulated camera and guided retake. The preview uses fictional examples and scripted results. The iPhone app runs the actual recognition models.
 
 ## No-guide menu performance
 
