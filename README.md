@@ -8,9 +8,11 @@ Choose your filters, scan a sample dish, and try a guided retake. The browser de
 
 ## How it works
 
-Apple Vision reads the photo. For menus, a second on-device reader checks for ingredient words the first pass may have missed. You can review the extracted text, correct a misread word, and see which allergens triggered a warning. If a photo is hard to read, a guided retake helps you frame the dish name and description while keeping earlier warnings visible.
+BiteSafe reads photos on-device with Apple Vision. For restaurant menus, it also runs Tesseract to recover words the first reader may have missed. It matches recognized ingredient terms against the user’s selected allergens and uses local classification models to flag possible ingredients for verification.
 
-BiteSafe flags possible allergens. If you have a food allergy, confirm ingredients with restaurant staff before ordering.
+Users can correct the extracted text or take a guided close-up of the same dish. On a retake, BiteSafe keeps earlier warnings visible alongside any new findings.
+
+If you have a food allergy, confirm ingredients with restaurant staff before ordering.
 
 ## Results
 
