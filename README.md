@@ -1,41 +1,50 @@
 # BiteSafe
 
-BiteSafe is an offline iPhone prototype for reviewing a printed menu or ingredient label against a personal allergy profile. Scan with the camera, choose a photo, or paste text. Review the extracted wording, inspect warnings, and record ingredient answers from the kitchen. A quiet scan cannot establish that a dish is safe to eat.
+BiteSafe is an offline iPhone prototype that scans printed menus and food labels for potential allergens based on your allergy profile.
 
-![BiteSafe restaurant menu scan screen](Preview/screen.png)
+**[Try the interactive demo in your browser ↗](https://raw.githack.com/shriyakapila/BiteSafe/f359f78b2b80302a0368df4b35524f0336425c05/Preview/index.html)**
 
-**Try the interactive preview.**  [Try the interactive BiteSafe demo in your browser ↗](https://raw.githack.com/shriyakapila/BiteSafe/f359f78b2b80302a0368df4b35524f0336425c05/Preview/index.html) locally in a browser. Switch scan modes, change filters, and try the simulated camera and guided retake. The preview uses fictional examples and scripted results. The iPhone app runs the actual recognition models.
+Choose your filters, scan a sample dish, and try a guided retake. The browser demo uses a simulated camera and scripted results. The iPhone app runs text recognition and allergen detection on-device.
 
-## No-guide menu performance
+## How it works
 
-**78.4% precision and 35.2% recall** on 70 manually framed dish scans from seven real menu photographs across five held-out restaurant chains. All nine major US allergens were represented. The scanner received the image and selected filters. Restaurant references were used for scoring.
+Apple Vision reads the photo. For menus, a second on-device reader checks for ingredient words the first pass may have missed. You can review the extracted text, correct a misread word, and see which allergens triggered a warning. If a photo is hard to read, a guided retake helps you frame the dish name and description while keeping earlier warnings visible.
 
-- Of 74 alerts with a known reference label, 58 were correct and 16 were false. Three additional alerts had insufficient reference information and were excluded from precision.
-- Of 165 known dish/allergen pairs, the scanner detected 58 and missed 107. The earlier scanner found 47 on the same images, with the same 16 confirmed false alerts.
-- The scanner requested 48 retakes and 24 ingredient verifications. All three scans with no warning, retake, or verification request missed a known allergen.
+BiteSafe flags possible allergens. If you have a food allergy, confirm ingredients with restaurant staff before ordering.
 
-These figures measure individual dish/allergen pairs. Recognition ran locally on an Apple Silicon Mac using the app’s scanning code. Multiple dishes came from the same photograph, and historical menus can differ from the recipes described in published guides.
+## Results
 
-## Guided retake evaluation
+**Menu scanning.** BiteSafe achieved **78.4% precision and 35.2% recall** on 70 dish scans from five held-out restaurant chains without access to a restaurant allergen guide. It detected 11 more allergen occurrences than the earlier scanner, with the same 16 confirmed false alerts.
 
-A separate test paired two photographed views for each of 18 dishes at four chains. The app keeps first-scan warnings visible when a user retakes the same dish.
+**Guided retakes.** In a separate test, second photos recovered **4 of 19 missed allergens** across 15 dishes where BiteSafe requested a retake. They added **zero confirmed false alerts** in that group.
 
-- **When the scanner requested a retake** (15 dishes), the second view recovered **4 of 19** initially missed allergens and added **zero confirmed false alerts**. Seven still triggered a retake.
-- **Across all 18 pairs**, the second view recovered **7 of 28** initially missed allergens and added **one false wheat alert**. Recall rose from 4/32 (12.5%) to 11/32 (34.4%).
+## How I tested BiteSafe
 
-Thirteen pairs were smoothies. All seven recoveries were on savory dishes. The photos were taken independently of the app, so this test measures the value of another view. The effect of the framing guide on live iPhone users remains unmeasured.
+<details>
+<summary><strong>Menu scanning without a restaurant guide</strong></summary>
 
-## Run the app
+I tested 70 manually framed dish images from seven real menu photographs. All nine major US allergens were represented. I selected all nine filters, ran the app’s recognition code on an Apple Silicon Mac, and compared each dish’s warnings with restaurant references.
 
-Open `BiteSafe.xcodeproj` in Xcode, select the BiteSafe scheme, and run on an iPhone with iOS 17 or later or an Apple Silicon iPhone simulator. For a physical device, select your development team under Signing & Capabilities. Use a physical iPhone for the live camera. No API keys are required.
+- **Precision.** Of 74 alerts I could check against a reference, 58 were correct and 16 were false. I excluded three additional alerts from the precision calculation because the references were inconclusive.
+- **Recall.** BiteSafe detected 58 of 165 known dish/allergen pairs and missed 107. The earlier scanner detected 47 on the same images.
+- **Quiet scans.** Three scans produced no warning, ingredient question, or retake request. Each missed at least one known allergen.
 
-Apple Vision reads labels and menus. A bundled English Tesseract reader supplies an additional reading for menu photos. Ingredient matching and local models check selected allergens and custom terms. The release runs in no-guide mode. The evaluation photographs and restaurant charts remain private.
+Several dishes shared a photograph. The recipes in published references may also differ from those served when the menus were photographed.
 
-## Check the analyzer
+</details>
 
-```sh
-xcrun swiftc BiteSafe/Analyzer.swift Checks/main.swift -o /tmp/bitesafe-check
-/tmp/bitesafe-check
-```
+<details>
+<summary><strong>Guided retakes</strong></summary>
 
-See [native dependencies and rebuild instructions](Native/README.md) for the bundled OCR library and upstream licenses.
+I compared two photographed views of each of 18 dishes from four chains. The app kept the first scan’s warnings. I counted how many previously missed allergens the second view recovered and whether it introduced any false alerts.
+
+- **When BiteSafe requested a retake (15 dishes).** The second view recovered 4 of 19 initially missed allergens and added zero confirmed false alerts. Seven dishes still triggered a retake request after the second photo.
+- **Across all 18 dishes.** The second view recovered 7 of 28 initially missed allergens and added one false wheat alert. Recall rose from 12.5% on the first view to 34.4% across both views.
+
+Thirteen pairs were smoothies. All seven recoveries came from savory dishes. The photos were taken independently of the app, so this test measured what a second view could recover. I haven’t measured how often the framing guide helps someone take a clearer photo on an iPhone.
+
+</details>
+
+## Run locally
+
+Open `BiteSafe.xcodeproj` in Xcode and select the **BiteSafe** scheme. Run it on an iPhone with iOS 17 or later, or use an iPhone simulator on an Apple Silicon Mac. To try the live camera, select your development team under **Signing & Capabilities** and run on a physical iPhone. No API keys are required.
